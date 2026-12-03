@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Resultados que genera el programa
+resultados_terminal.json
+vectores_terminal.csv
+resultados_curva.csv
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
