@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+aloha_lab_resultados.csv
+aloha_lab_grafica.svg
+.DS_Store
+Thumbs.db
+.vscode/
