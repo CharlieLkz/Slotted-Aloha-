@@ -1,124 +1,96 @@
 <div align="center">
 
-# 📡 Slotted ALOHA en terminal
+# 📡 Slotted ALOHA · Redes Móviles
 
-**Simulación del protocolo de acceso al medio Slotted ALOHA, 100% desde la terminal**
+**Simulación del protocolo Slotted ALOHA: eficiencia, saturación y curva teórica contra la experimental**
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
-![Sin dependencias](https://img.shields.io/badge/dependencias-ninguna-2ea44f)
-![Plataforma](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-terminal-0B1F3A)
+![Ramas](https://img.shields.io/badge/versiones-3%20ramas-7C5CC4)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-D4A93A)
 
-Proyecto de **Redes Móviles** · Autor: **Carlos Alberto Lazcano Vásquez**
-
-<img src="img/menu.png" width="620" alt="Menú principal del simulador">
+<img src="img/barrido_lambda.png" width="720" alt="Eficiencia de Slotted ALOHA al variar lambda">
 
 </div>
 
 ---
 
+## 🗂️ Las tres versiones del proyecto
+
+Este repositorio tiene **tres implementaciones distintas** del mismo experimento. Cada una vive en su propia rama, con su propia interfaz, arquitectura y README.
+
+| Rama | Autor(a) | Interfaz | Tecnología |
+|---|---|---|---|
+| [`main`](https://github.com/CharlieLkz/Slotted-Aloha-/tree/main) | **Carlos Alberto Lazcano Vásquez** | Terminal con menú + ventana de matplotlib | Python, numpy, matplotlib |
+| [`emir-velasquez`](https://github.com/CharlieLkz/Slotted-Aloha-/tree/emir-velasquez) | **Emir Velasquez Rios** | Tablero gráfico **100 % en la terminal** (braille + colores) | Solo biblioteca estándar |
+| [`sierra-dibri`](https://github.com/CharlieLkz/Slotted-Aloha-/tree/sierra-dibri) | **Sierra Rodriguez Dibri Merari** | **Aplicación de escritorio** con controles | Tkinter, numpy, matplotlib |
+
+> 🤖 Las tres versiones se desarrollaron con apoyo de un modelo de inteligencia artificial (Claude) para mostrar cómo el mismo problema puede resolverse con diseños y arquitecturas distintas.
+
+### Clonar solo una versión
+
+```bash
+git clone -b main           --single-branch https://github.com/CharlieLkz/Slotted-Aloha-.git slotted-carlos
+git clone -b emir-velasquez --single-branch https://github.com/CharlieLkz/Slotted-Aloha-.git slotted-emir
+git clone -b sierra-dibri   --single-branch https://github.com/CharlieLkz/Slotted-Aloha-.git slotted-sierra
+```
+
+---
+
 ## 📖 ¿Qué es Slotted ALOHA?
 
-Es un protocolo en el que muchos dispositivos comparten un mismo canal. El tiempo se divide en **ranuras (slots)** del tamaño de un paquete, y cada dispositivo solo puede transmitir **al inicio de un slot**.
+Muchos dispositivos comparten un mismo canal. El tiempo se divide en **slots** del tamaño de un paquete, y cada dispositivo solo transmite **al inicio de un slot**.
 
-En cada slot pasa una de tres cosas:
-
-| Dispositivos que transmiten | Resultado |
-|:---:|:---|
-| 0 | ⬜ **Vacío**: nadie usó el slot |
-| 1 | 🟩 **Éxito**: el paquete llega y la antena manda un ACK |
-| 2 o más | 🟥 **Colisión**: los paquetes chocan y se pierden |
-
-Comparado con ALOHA puro, una colisión solo puede durar un slot. Por eso la eficiencia máxima sube de **18.4 %** a **36.8 %** (1/e), cuando **G = 1**.
-
-## ⚙️ Cómo funciona la simulación
-
-1. **Tráfico.** Cada dispositivo genera sus paquetes con la transformada inversa de la exponencial:
-
-   $$T = -\frac{1}{\lambda}\ln(U), \qquad U \sim \text{Uniforme}(0,1)$$
-
-2. **Instante de creación.** Se suman los tiempos $T$ de cada dispositivo.
-3. **Asignación a slots.** El paquete espera al siguiente slot: $\text{slot} = \lceil t / T_{slot} \rceil$.
-4. **Revisión del canal.** Se cuentan los slots vacíos, los éxitos y las colisiones.
-5. **Eficiencia.** Se compara la eficiencia simulada con la teórica:
-
-   $$S_{sim} = \frac{\text{éxitos}}{\text{slots}} \qquad\qquad S_{teo} = G\,e^{-G}, \quad G = K\cdot\lambda\cdot T$$
-
-### Parámetros por defecto
-
-| Parámetro | Valor |
-|---|---|
-| Dispositivos (K) | **50** (se puede cambiar desde el menú) |
-| Paquetes por dispositivo | 10 |
-| λ por dispositivo | 10 paquetes/s |
-| Duración del slot | 1 ms |
-| Ventana analizada | 1000 slots (1 s) |
-| Tráfico G | 0.5 |
-
-## 🚀 Cómo usarlo
-
-No hay que instalar nada. Solo necesitas **Python 3.8 o más nuevo**.
-
-```bash
-git clone https://github.com/CharlieLkz/Slotted-Aloha-.git
-cd Slotted-Aloha-
-python slotted_aloha_terminal.py
-```
-
-> En macOS y Linux usa `python3` en lugar de `python`.
-
-### Otras formas de correrlo
-
-```bash
-python slotted_aloha_terminal.py --dispositivos 100          # empezar con 100 dispositivos
-python slotted_aloha_terminal.py --semilla 2026 --directo    # una corrida sin menú
-python slotted_aloha_terminal.py --help                      # ver todas las opciones
-```
-
-## 🖥️ Menú
-
-| Opción | Qué hace |
+| Dispositivos en el slot | Resultado |
 |:---:|---|
-| 1 | Corre la simulación y muestra vacíos, éxitos, colisiones y eficiencia |
-| 2 | **Cambia el número de dispositivos** (número exacto, o `+` y `-` de 10 en 10) |
-| 3 | Cambia todos los parámetros: λ, paquetes, slot, ventana y semilla |
-| 4 | Tabla de un dispositivo con U, T, t y slot |
-| 5 | Mapa a colores de los 1000 slots |
-| 6 | Animación del canal slot por slot |
-| 7 | Curva completa de S contra G (20 puntos o más) |
-| 8 | Guarda los resultados en JSON y CSV |
+| 0 | ⬜ vacío |
+| 1 | 🟩 éxito |
+| 2 o más | 🟥 colisión |
 
-## 📊 Resultados
+Como una colisión solo puede durar un slot, la eficiencia máxima sube de **18.4 %** (ALOHA puro) a **36.8 %** (1/e). Ese máximo se alcanza en el **punto de saturación, G = 1**.
 
-### Una corrida con 50 dispositivos (semilla 2026)
+$$T = -\frac{1}{\lambda}\ln(U) \qquad S_{teo} = G\,e^{-G} \qquad G = K\cdot\lambda\cdot T_{slot}$$
 
-<img src="img/resultados.png" width="620" alt="Resultados de la simulación">
+---
 
-Hubo **627** slots vacíos, **308** éxitos y **65** colisiones. La eficiencia simulada fue **0.308** y la teórica es **0.303**.
+## 👤 Versión de Carlos (esta rama)
 
-### Mapa de los slots
+### 1. `slotted_aloha_lambda.py`: barrido de λ con gráfica en vivo
 
-<img src="img/mapa.png" width="620" alt="Mapa de los 1000 slots">
+Usa 100 dispositivos con 1000 paquetes cada uno y barre λ de 1 a 30. Cada punto aparece en la ventana en cuanto se simula, y cada corrida se encima en otro color sobre la curva teórica.
 
-### Curva completa: S contra G (100 dispositivos)
+```bash
+pip install -r requirements.txt
+python slotted_aloha_lambda.py            # pregunta los parámetros
+python slotted_aloha_lambda.py --directo  # usa los valores por defecto
+```
 
-<img src="img/curva.png" width="620" alt="Curva de eficiencia simulada contra teórica">
+<img src="img/ventana_en_vivo.png" width="720" alt="Ventana en vivo">
 
-Los puntos simulados siguen la curva teórica $S = G\,e^{-G}$, y el máximo queda cerca de **G = 1**.
-
-## 📁 Archivos que genera
-
-| Archivo | Contenido |
+| Parámetro | Por defecto |
 |---|---|
-| `resultados_terminal.json` | Parámetros, conteos, eficiencia y vector de slots de cada dispositivo |
-| `vectores_terminal.csv` | U, T, t y slot de cada paquete |
-| `resultados_curva.csv` | λ, G, S simulada y S teórica de cada punto de la curva |
+| Dispositivos (K) | 100 |
+| Paquetes por dispositivo | 1000 |
+| λ | 1 a 30 (25 valores + λ = 10) |
+| Corridas encimadas | 5 |
+| Semilla | 2026 |
 
-## 👤 Autor
+**Resultado:** S máxima simulada de **0.373** en λ = 10 (G = 1), contra 0.368 de la teoría. El error promedio fue de **0.0017**.
 
-**Carlos Alberto Lazcano Vásquez**
-Proyecto de la materia **Redes Móviles**
+### 2. `slotted_aloha_terminal.py`: simulador con menú
+
+Arranca con 50 dispositivos y 10 paquetes cada uno. Desde el menú se cambia el número de dispositivos y se pueden ver la tabla de cada dispositivo, el mapa de slots, una animación y la curva S contra G. No necesita instalar nada.
+
+```bash
+python slotted_aloha_terminal.py --semilla 2026
+```
+
+<p>
+<img src="img/menu.png" width="400" alt="Menú">
+<img src="img/mapa.png" width="400" alt="Mapa de slots">
+</p>
+
+---
 
 ## 📄 Licencia
 
-Distribuido bajo la licencia MIT. Ver [LICENSE](LICENSE).
+MIT. Ver [LICENSE](LICENSE).

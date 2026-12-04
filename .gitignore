@@ -1,15 +1,13 @@
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-
-# Resultados que genera el programa
+resultados/
 resultados_terminal.json
 vectores_terminal.csv
 resultados_curva.csv
-
-# Sistema y editor
+resultados_lambda.csv
+grafica_slotted_aloha.png
 .DS_Store
 Thumbs.db
 .vscode/
